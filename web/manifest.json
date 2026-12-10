@@ -1,6 +1,6 @@
 {
-    "name": "quickbite",
-    "short_name": "quickbite",
+    "name": "quickbite_app",
+    "short_name": "quickbite_app",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
