@@ -53,26 +53,21 @@ class _LoginPageState extends State<LoginPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 45),
+              const SizedBox(height: 30),
 
+              // QuickBite logo
               Center(
-                child: Container(
-                  height: 80,
-                  width: 80,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF0E5),
-                    borderRadius: BorderRadius.circular(22),
-                  ),
-                  child: const Icon(
-                    Icons.restaurant_menu,
-                    size: 45,
-                    color: AppTheme.primaryOrange,
-                  ),
+                child: Image.asset(
+                  'assets/images/quickbite_logo.png',
+                  height: 110,
+                  width: 110,
+                  fit: BoxFit.contain,
                 ),
               ),
 
-              const SizedBox(height: 20),
+              const SizedBox(height: 18),
 
+              // Welcome heading
               const Center(
                 child: Text(
                   'Welcome Back!',
@@ -97,7 +92,7 @@ class _LoginPageState extends State<LoginPage> {
                 ),
               ),
 
-              const SizedBox(height: 40),
+              const SizedBox(height: 35),
 
               const Text(
                 'Email Address',
