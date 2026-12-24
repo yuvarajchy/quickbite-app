@@ -1,27 +1,74 @@
 
 name: quickbite_app
 description: "A new Flutter project."
+
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none'
+
+# The following defines the version and build number of your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in Flutter build
+# by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number is used as versionCode.
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# In Windows, build-name is used as the major, minor, and patch parts of the product
+# and build-number is used as the build suffix.
 version: 1.0.0+1
 
 environment:
   sdk: ^3.13.4
 
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions,
+# consider running `flutter pub upgrade --major-versions`.
+# Alternatively, dependencies can be manually updated by changing the version
+# numbers below to the latest versions available on pub.dev.
 dependencies:
   flutter:
     sdk: flutter
+
+  # The following adds the Cupertino Icons font to your application.
+  # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
+
+  # The flutter_lints package provides recommended lint rules for good coding practices.
+  # These rules are activated in the analysis_options.yaml file at the root of the package.
   flutter_lints: ^6.0.0
 
+# For information on the generic Dart part of this file, see:
+# https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
 flutter:
+
+  # The following line ensures that the Material Icons font
+  # is included with your application.
   uses-material-design: true
 
+  # Add the images used in the QuickBite application here.
   assets:
     - assets/images/quickbite_logo.png
     - assets/images/onboarding_food.png
     - assets/images/onboarding_order.png
     - assets/images/onboarding_delivery.png
+
+  # To add custom fonts to your application, add a fonts section here.
+  # Each font requires a family name and a list of font files.
+  # Example:
+  # fonts:
+  #   - family: ExampleFont
+  #     fonts:
+  #       - asset: fonts/ExampleFont-Regular.ttf
+  #       - asset: fonts/ExampleFont-Italic.ttf
+  #         style: italic
+  #       - asset: fonts/ExampleFont-Bold.ttf
+  #         weight: 700
+  #
+  # For details regarding adding assets from package dependencies, see:
+  # https://flutter.dev/to/asset-from-package
