@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class AppTheme {
   static const Color primaryOrange = Color(0xFFF47B20);
@@ -14,6 +14,7 @@ class AppTheme {
       colorScheme: ColorScheme.fromSeed(
         seedColor: primaryOrange,
       ),
+      fontFamily: GoogleFonts.poppins().fontFamily,
       appBarTheme: const AppBarTheme(
         backgroundColor: Colors.white,
         foregroundColor: darkText,
@@ -21,3 +22,4 @@ class AppTheme {
     );
   }
 }
+
