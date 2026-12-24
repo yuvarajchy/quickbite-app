@@ -53,21 +53,44 @@ class _OnboardingPageState extends State<OnboardingPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFFFFCF9),
       body: SafeArea(
         child: Column(
           children: [
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: goToLogin,
-                child: const Text(
-                  'Skip',
-                  style: TextStyle(
-                    color: AppTheme.darkText,
-                    fontSize: 16,
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 8,
+              ),
+              child: Row(
+                children: [
+                  const Icon(
+                    Icons.restaurant_menu,
+                    color: AppTheme.primaryOrange,
+                    size: 27,
                   ),
-                ),
+                  const SizedBox(width: 8),
+                  const Text(
+                    'QuickBite',
+                    style: TextStyle(
+                      fontSize: 21,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.darkText,
+                    ),
+                  ),
+                  const Spacer(),
+                  TextButton(
+                    onPressed: goToLogin,
+                    child: const Text(
+                      'Skip',
+                      style: TextStyle(
+                        color: AppTheme.primaryOrange,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
 
@@ -90,23 +113,30 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.asset(
-                          page['image']!,
-                          height: 280,
+                        Container(
                           width: double.infinity,
-                          fit: BoxFit.contain,
-                          errorBuilder: (context, error, stackTrace) {
-                            return const SizedBox(
-                              height: 280,
-                              child: Center(
-                                child: Icon(
-                                  Icons.image_not_supported_outlined,
-                                  size: 70,
-                                  color: AppTheme.primaryOrange,
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFFF0E5),
+                            borderRadius: BorderRadius.circular(28),
+                          ),
+                          child: Image.asset(
+                            page['image']!,
+                            height: 290,
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) {
+                              return const SizedBox(
+                                height: 290,
+                                child: Center(
+                                  child: Icon(
+                                    Icons.image_not_supported_outlined,
+                                    size: 70,
+                                    color: AppTheme.primaryOrange,
+                                  ),
                                 ),
-                              ),
-                            );
-                          },
+                              );
+                            },
+                          ),
                         ),
 
                         const SizedBox(height: 32),
@@ -121,15 +151,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
                           ),
                         ),
 
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 14),
 
                         Text(
                           page['description']!,
                           textAlign: TextAlign.center,
                           style: const TextStyle(
-                            fontSize: 15,
-                            height: 1.6,
-                            color: Colors.grey,
+                            fontSize: 14,
+                            height: 1.7,
+                            color: Color(0xFF777777),
                           ),
                         ),
                       ],
@@ -145,15 +175,13 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 onboardingData.length,
                 (index) => AnimatedContainer(
                   duration: const Duration(milliseconds: 250),
-                  margin: const EdgeInsets.symmetric(
-                    horizontal: 4,
-                  ),
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
                   height: 8,
-                  width: currentPage == index ? 24 : 8,
+                  width: currentPage == index ? 25 : 8,
                   decoration: BoxDecoration(
                     color: currentPage == index
                         ? AppTheme.primaryOrange
-                        : Colors.grey.shade300,
+                        : const Color(0xFFE0E0E0),
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
@@ -161,17 +189,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
             ),
 
             Padding(
-              padding: const EdgeInsets.all(28),
+              padding: const EdgeInsets.fromLTRB(24, 25, 24, 20),
               child: SizedBox(
                 width: double.infinity,
                 height: 54,
                 child: ElevatedButton(
                   onPressed: () {
-                    if (currentPage <
-                        onboardingData.length - 1) {
+                    if (currentPage < onboardingData.length - 1) {
                       _controller.nextPage(
-                        duration:
-                            const Duration(milliseconds: 300),
+                        duration: const Duration(milliseconds: 300),
                         curve: Curves.easeInOut,
                       );
                     } else {
@@ -187,8 +213,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     ),
                   ),
                   child: Text(
-                    currentPage ==
-                            onboardingData.length - 1
+                    currentPage == onboardingData.length - 1
                         ? 'Get Started'
                         : 'Next',
                     style: const TextStyle(
