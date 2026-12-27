@@ -1,25 +1,24 @@
-
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'address_page.dart';
 import 'restaurant_detail_page.dart';
 import 'orders_page.dart';
+import 'favourites_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
 
   @override
   State<DashboardPage> createState() => _DashboardPageState();
-  
 }
 
 class _DashboardPageState extends State<DashboardPage> {
   String deliveryAddress = 'Koteshwor, Narephat';
 
   Future<void> changeAddress() async {
-    final address = await Navigator.push(
+    final address = await Navigator.push<String>(
       context,
-      MaterialPageRoute(builder: (context) => AddressPage()),
+      MaterialPageRoute(builder: (context) => const AddressPage()),
     );
 
     if (address != null) {
@@ -48,201 +47,184 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
+  void openPage(int index) {
+    if (index == 1) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const OrdersPage()),
+      );
+    } else if (index == 2) {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const FavouritesPage()),
+      );
+    } else if (index == 3) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Profile coming soon!')),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final restaurants = [
+      {
+        'name': 'Newari Kitchen',
+        'food': 'Momo, Newari Food',
+        'rating': '4.8',
+        'time': '20-30 min',
+        'color': Colors.orange,
+      },
+      {
+        'name': 'Pizza Corner',
+        'food': 'Pizza, Italian',
+        'rating': '4.6',
+        'time': '25-35 min',
+        'color': Colors.red,
+      },
+      {
+        'name': 'Burger House',
+        'food': 'Burger, Fast Food',
+        'rating': '4.5',
+        'time': '15-25 min',
+        'color': Colors.brown,
+      },
+    ];
+
     return Scaffold(
-      backgroundColor: const Color(0xFFFAFAFA),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+      appBar: AppBar(
+        backgroundColor: AppTheme.primaryOrange,
+        foregroundColor: Colors.white,
+        title: const Text('QuickBite'),
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          const Text(
+            'Deliver to',
+            style: TextStyle(color: Colors.grey),
+          ),
+          InkWell(
+            onTap: changeAddress,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Row(
                 children: [
-                  const CircleAvatar(
-                    backgroundColor: Color(0xFFFFE8D5),
-                    child: Icon(
-                      Icons.location_on,
-                      color: AppTheme.primaryOrange,
-                    ),
+                  const Icon(
+                    Icons.location_on,
+                    color: AppTheme.primaryOrange,
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 8),
                   Expanded(
-                    child: InkWell(
-                      onTap: changeAddress,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Deliver to',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Colors.grey,
-                            ),
-                          ),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Text(
-                                  deliveryAddress,
-                                  style: const TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ),
-                              const Icon(
-                                Icons.keyboard_arrow_down,
-                                color: AppTheme.primaryOrange,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                    child: Text(
+                      deliveryAddress,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
-                  const CircleAvatar(
-                    backgroundColor: Colors.white,
-                    child: Icon(
-                      Icons.notifications_none,
-                      color: AppTheme.darkText,
-                    ),
-                  ),
+                  const Icon(Icons.keyboard_arrow_down),
                 ],
               ),
-              const SizedBox(height: 22),
-              const Text(
-                'What would you like to eat?',
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: AppTheme.darkText,
+            ),
+          ),
+          const SizedBox(height: 16),
+          TextField(
+            decoration: InputDecoration(
+              hintText: 'Search food or restaurants',
+              prefixIcon: const Icon(Icons.search),
+              filled: true,
+              fillColor: Colors.grey.shade100,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+                borderSide: BorderSide.none,
+              ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Container(
+            padding: const EdgeInsets.all(20),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFE8D5),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Hungry?',
+                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                 ),
-              ),
-              const SizedBox(height: 14),
-              TextField(
-                decoration: InputDecoration(
-                  hintText: 'Search food or restaurant...',
-                  prefixIcon: const Icon(Icons.search),
-                  filled: true,
-                  fillColor: Colors.white,
-                  contentPadding: const EdgeInsets.symmetric(vertical: 14),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(14),
-                    borderSide: BorderSide.none,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(18),
-                decoration: BoxDecoration(
-                  color: AppTheme.buttonRed,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: const Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Hungry?',
-                            style: TextStyle(
-                              color: Colors.white70,
-                              fontSize: 13,
-                            ),
-                          ),
-                          SizedBox(height: 5),
-                          Text(
-                            'Free Delivery\non your first order!',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 17,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Icon(
-                      Icons.delivery_dining,
-                      color: Colors.white,
-                      size: 55,
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 26),
-              sectionTitle('Categories'),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  category('Momo', Icons.rice_bowl, Colors.deepOrange),
-                  category('Pizza', Icons.local_pizza, Colors.red),
-                  category('Burger', Icons.lunch_dining, Colors.blue),
-                  category('Biryani', Icons.dinner_dining, Colors.purple),
-                  category('Drinks', Icons.local_cafe, Colors.green),
-                ],
-              ),
-              const SizedBox(height: 28),
-              sectionTitle('Popular Restaurants'),
-              const SizedBox(height: 14),
-              restaurant(
-                'Newari Kitchen',
-                'Newari Momo • Nepali',
-                '4.8',
-                '30–40 min',
-                Colors.deepOrange,
-              ),
-              const SizedBox(height: 14),
-              restaurant(
-                'Pizza Corner',
-                'Pizza • Italian',
-                '4.6',
-                '25–30 min',
-                Colors.red,
-              ),
-              const SizedBox(height: 14),
-              restaurant(
-                'Burger House',
-                'Burger • Fast Food',
-                '4.7',
-                '20–30 min',
-                Colors.brown,
-              ),
+                SizedBox(height: 6),
+                Text('Enjoy delicious food delivered to your door!'),
+              ],
+            ),
+          ),
+          const SizedBox(height: 24),
+          const Text(
+            'Categories',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              _category(Icons.ramen_dining, 'Momo'),
+              _category(Icons.local_pizza, 'Pizza'),
+              _category(Icons.lunch_dining, 'Burger'),
+              _category(Icons.rice_bowl, 'Biryani'),
+              _category(Icons.local_cafe, 'Drinks'),
             ],
           ),
-        ),
+          const SizedBox(height: 24),
+          const Text(
+            'Popular Restaurants',
+            style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+          ),
+          const SizedBox(height: 12),
+          ...restaurants.map(
+            (restaurant) => Card(
+              margin: const EdgeInsets.only(bottom: 12),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12),
+                onTap: () => openRestaurant(
+                  restaurant['name'] as String,
+                  restaurant['food'] as String,
+                  restaurant['rating'] as String,
+                  restaurant['time'] as String,
+                  restaurant['color'] as Color,
+                ),
+                child: ListTile(
+                  contentPadding: const EdgeInsets.all(12),
+                  leading: CircleAvatar(
+                    backgroundColor:
+                        (restaurant['color'] as Color).withValues(alpha: 0.12),
+                    child: Icon(
+                      Icons.restaurant,
+                      color: restaurant['color'] as Color,
+                    ),
+                  ),
+                  title: Text(
+                    restaurant['name'] as String,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  subtitle: Text(
+                    '${restaurant['food']}\n★ ${restaurant['rating']}  •  ${restaurant['time']}',
+                  ),
+                  isThreeLine: true,
+                  trailing: const Icon(Icons.arrow_forward_ios, size: 16),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
       bottomNavigationBar: BottomNavigationBar(
-        type: BottomNavigationBarType.fixed,
         currentIndex: 0,
-        selectedItemColor: AppTheme.buttonRed,
+        selectedItemColor: AppTheme.primaryOrange,
         unselectedItemColor: Colors.grey,
-        onTap: (index) {
-          if (index == 1) {
-            Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => const OrdersPage(),
-              ),
-            );
-          } else if (index != 0) {
-            const pages = ['Home', 'Orders', 'Favourites', 'Profile'];
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('${pages[index]} coming soon!')),
-            );
-          }
-        },
+        type: BottomNavigationBarType.fixed,
+        onTap: openPage,
         items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.home_rounded),
-            label: 'Home',
-          ),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(
             icon: Icon(Icons.shopping_bag_outlined),
             label: 'Orders',
@@ -260,94 +242,14 @@ class _DashboardPageState extends State<DashboardPage> {
     );
   }
 
-  static Widget sectionTitle(String title) {
-    return Text(
-      title,
-      style: const TextStyle(
-        fontSize: 19,
-        fontWeight: FontWeight.bold,
-        color: AppTheme.darkText,
-      ),
-    );
-  }
-
-  Widget restaurant(
-    String name,
-    String food,
-    String rating,
-    String time,
-    Color color,
-  ) {
-    return InkWell(
-      onTap: () => openRestaurant(name, food, rating, time, color),
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: const Color(0xFFEEEEEE)),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 76,
-              height: 76,
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(Icons.restaurant, color: color, size: 40),
-            ),
-            const SizedBox(width: 13),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 5),
-                  Text(
-                    food,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: Colors.grey,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '★ $rating   •   $time',
-                    style: const TextStyle(
-                      color: AppTheme.buttonRed,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const Icon(Icons.chevron_right, color: Colors.grey),
-          ],
-        ),
-      ),
-    );
-  }
-
-  static Widget category(String name, IconData icon, Color color) {
+  Widget _category(IconData icon, String name) {
     return Column(
       children: [
         CircleAvatar(
-          radius: 25,
-          backgroundColor: color.withValues(alpha: 0.12),
-          child: Icon(icon, color: color, size: 27),
+          backgroundColor: const Color(0xFFFFE8D5),
+          child: Icon(icon, color: AppTheme.primaryOrange),
         ),
-        const SizedBox(height: 7),
+        const SizedBox(height: 6),
         Text(name, style: const TextStyle(fontSize: 11)),
       ],
     );
