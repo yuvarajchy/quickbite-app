@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'signup_page.dart';
@@ -12,8 +11,8 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final TextEditingController emailController = TextEditingController();
-  final TextEditingController passwordController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
 
   bool hidePassword = true;
 
@@ -43,6 +42,34 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
+  InputDecoration inputStyle(String hint, IconData icon) {
+    return InputDecoration(
+      hintText: hint,
+      prefixIcon: Icon(icon, color: Colors.grey),
+      filled: true,
+      fillColor: const Color(0xFFF8F8F8),
+      contentPadding: const EdgeInsets.symmetric(
+        vertical: 16,
+        horizontal: 14,
+      ),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: AppTheme.inputGrey),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(color: AppTheme.inputGrey),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(10),
+        borderSide: const BorderSide(
+          color: AppTheme.primaryOrange,
+          width: 1.5,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -55,7 +82,6 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               const SizedBox(height: 30),
 
-              // QuickBite logo
               Center(
                 child: Image.asset(
                   'assets/images/quickbite_logo.png',
@@ -64,10 +90,8 @@ class _LoginPageState extends State<LoginPage> {
                   fit: BoxFit.contain,
                 ),
               ),
-
               const SizedBox(height: 18),
 
-              // Welcome heading
               const Center(
                 child: Text(
                   'Welcome Back!',
@@ -78,63 +102,49 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
               ),
-
               const SizedBox(height: 8),
 
               const Center(
                 child: Text(
                   'Login to continue ordering your favourite food.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Colors.grey,
-                  ),
+                  style: TextStyle(fontSize: 14, color: Colors.grey),
                 ),
               ),
-
               const SizedBox(height: 35),
 
               const Text(
                 'Email Address',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
-
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
 
               TextField(
                 controller: emailController,
                 keyboardType: TextInputType.emailAddress,
-                decoration: InputDecoration(
-                  hintText: 'Enter your email',
-                  prefixIcon: const Icon(Icons.email_outlined),
-                  filled: true,
-                  fillColor: const Color(0xFFF8F8F8),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
+                decoration: inputStyle(
+                  'Enter your email',
+                  Icons.email_outlined,
                 ),
               ),
-
-              const SizedBox(height: 22),
+              const SizedBox(height: 20),
 
               const Text(
                 'Password',
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
-
-              const SizedBox(height: 10),
+              const SizedBox(height: 8),
 
               TextField(
                 controller: passwordController,
                 obscureText: hidePassword,
-                decoration: InputDecoration(
-                  hintText: 'Enter your password',
-                  prefixIcon: const Icon(Icons.lock_outline),
+                decoration: inputStyle(
+                  'Enter your password',
+                  Icons.lock_outline,
+                ).copyWith(
                   suffixIcon: IconButton(
                     onPressed: () {
-                      setState(() {
-                        hidePassword = !hidePassword;
-                      });
+                      setState(() => hidePassword = !hidePassword);
                     },
                     icon: Icon(
                       hidePassword
@@ -142,15 +152,8 @@ class _LoginPageState extends State<LoginPage> {
                           : Icons.visibility,
                     ),
                   ),
-                  filled: true,
-                  fillColor: const Color(0xFFF8F8F8),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
                 ),
               ),
-
-              const SizedBox(height: 12),
 
               Align(
                 alignment: Alignment.centerRight,
@@ -158,14 +161,11 @@ class _LoginPageState extends State<LoginPage> {
                   onPressed: () {},
                   child: const Text(
                     'Forgot Password?',
-                    style: TextStyle(
-                      color: AppTheme.primaryOrange,
-                    ),
+                    style: TextStyle(color: AppTheme.primaryOrange),
                   ),
                 ),
               ),
-
-              const SizedBox(height: 20),
+              const SizedBox(height: 16),
 
               SizedBox(
                 width: double.infinity,
@@ -175,8 +175,9 @@ class _LoginPageState extends State<LoginPage> {
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppTheme.primaryOrange,
                     foregroundColor: Colors.white,
+                    elevation: 0,
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(12),
+                      borderRadius: BorderRadius.circular(10),
                     ),
                   ),
                   child: const Text(
@@ -188,8 +189,7 @@ class _LoginPageState extends State<LoginPage> {
                   ),
                 ),
               ),
-
-              const SizedBox(height: 25),
+              const SizedBox(height: 20),
 
               Center(
                 child: TextButton(
@@ -203,13 +203,10 @@ class _LoginPageState extends State<LoginPage> {
                   },
                   child: const Text(
                     "Don't have an account? Sign Up",
-                    style: TextStyle(
-                      color: AppTheme.primaryOrange,
-                    ),
+                    style: TextStyle(color: AppTheme.primaryOrange),
                   ),
                 ),
               ),
-
               const SizedBox(height: 20),
             ],
           ),

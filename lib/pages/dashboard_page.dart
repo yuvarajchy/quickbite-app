@@ -21,6 +21,7 @@ class _DashboardPageState extends State<DashboardPage> {
   String searchText = '';
 
   final TextEditingController searchController = TextEditingController();
+  final List<Map<String, dynamic>> favouriteRestaurants = [];
 
   final categories = [
     {'name': 'All', 'icon': Icons.grid_view},
@@ -75,6 +76,22 @@ class _DashboardPageState extends State<DashboardPage> {
     super.dispose();
   }
 
+  void toggleFavourite(Map<String, dynamic> restaurant) {
+    setState(() {
+      final exists = favouriteRestaurants.any(
+        (item) => item['name'] == restaurant['name'],
+      );
+
+      if (exists) {
+        favouriteRestaurants.removeWhere(
+          (item) => item['name'] == restaurant['name'],
+        );
+      } else {
+        favouriteRestaurants.add(restaurant);
+      }
+    });
+  }
+
   Future<void> changeAddress() async {
     final address = await Navigator.push<String>(
       context,
@@ -106,7 +123,10 @@ class _DashboardPageState extends State<DashboardPage> {
     final pages = [
       buildHome(),
       const OrdersPage(),
-      const FavouritesPage(),
+      FavouritesPage(
+        favourites: favouriteRestaurants,
+        onRemove: toggleFavourite,
+      ),
       const ProfilePage(),
     ];
 
@@ -119,17 +139,23 @@ class _DashboardPageState extends State<DashboardPage> {
         type: BottomNavigationBarType.fixed,
         onTap: (index) => setState(() => selectedIndex = index),
         items: const [
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_outlined),
+            activeIcon: Icon(Icons.home),
+            label: 'Home',
+          ),
           BottomNavigationBarItem(
             icon: Icon(Icons.shopping_bag_outlined),
             label: 'Orders',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.favorite_border),
+            activeIcon: Icon(Icons.favorite),
             label: 'Favourites',
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person_outline),
+            activeIcon: Icon(Icons.person),
             label: 'Profile',
           ),
         ],
@@ -152,27 +178,41 @@ class _DashboardPageState extends State<DashboardPage> {
     }).toList();
 
     return Scaffold(
+      backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
         backgroundColor: AppTheme.primaryOrange,
         foregroundColor: Colors.white,
-        title: const Text('QuickBite'),
+        title: const Text(
+          'QuickBite',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
       ),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text('Deliver to', style: TextStyle(color: Colors.grey)),
+          const Text(
+            'Deliver to',
+            style: TextStyle(color: Colors.grey, fontSize: 13),
+          ),
           InkWell(
             onTap: changeAddress,
+            borderRadius: BorderRadius.circular(10),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(
                 children: [
-                  const Icon(Icons.location_on, color: AppTheme.primaryOrange),
+                  const Icon(
+                    Icons.location_on,
+                    color: AppTheme.primaryOrange,
+                  ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
                       deliveryAddress,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                      ),
                     ),
                   ),
                   const Icon(Icons.keyboard_arrow_down),
@@ -180,7 +220,7 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           TextField(
             controller: searchController,
             onChanged: (value) => setState(() => searchText = value),
@@ -197,10 +237,21 @@ class _DashboardPageState extends State<DashboardPage> {
                       },
                     ),
               filled: true,
-              fillColor: Colors.grey.shade100,
+              fillColor: Colors.white,
+              contentPadding: const EdgeInsets.all(14),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(12),
-                borderSide: BorderSide.none,
+                borderRadius: BorderRadius.circular(14),
+                borderSide: const BorderSide(color: Color(0xFFD9DDE3)),
+              ),
+              enabledBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: const BorderSide(color: Color(0xFFD9DDE3)),
+              ),
+              focusedBorder: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(14),
+                borderSide: const BorderSide(
+                  color: AppTheme.primaryOrange,
+                ),
               ),
             ),
           ),
@@ -216,7 +267,11 @@ class _DashboardPageState extends State<DashboardPage> {
               children: [
                 Text(
                   'Hungry?',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.darkText,
+                  ),
                 ),
                 SizedBox(height: 6),
                 Text('Enjoy delicious food delivered to your door!'),
@@ -239,9 +294,8 @@ class _DashboardPageState extends State<DashboardPage> {
 
                 return GestureDetector(
                   onTap: () => setState(() => selectedCategory = name),
-                  child: Container(
+                  child: SizedBox(
                     width: 72,
-                    margin: const EdgeInsets.only(right: 10),
                     child: Column(
                       children: [
                         CircleAvatar(
@@ -256,7 +310,15 @@ class _DashboardPageState extends State<DashboardPage> {
                           ),
                         ),
                         const SizedBox(height: 6),
-                        Text(name, style: const TextStyle(fontSize: 11)),
+                        Text(
+                          name,
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: isSelected
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -274,7 +336,10 @@ class _DashboardPageState extends State<DashboardPage> {
           const SizedBox(height: 12),
           if (filteredRestaurants.isEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
+              padding: const EdgeInsets.symmetric(
+                vertical: 32,
+                horizontal: 16,
+              ),
               child: Column(
                 children: [
                   Icon(
@@ -295,10 +360,7 @@ class _DashboardPageState extends State<DashboardPage> {
                   Text(
                     'Try another food name or select a different category.',
                     textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.grey.shade600,
-                    ),
+                    style: TextStyle(color: Colors.grey.shade600),
                   ),
                   const SizedBox(height: 16),
                   OutlinedButton(
@@ -315,35 +377,116 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             )
           else
-            ...filteredRestaurants.map(
-              (restaurant) => Card(
-                margin: const EdgeInsets.only(bottom: 12),
+            ...filteredRestaurants.map((restaurant) {
+              final isFavourite = favouriteRestaurants.any(
+                (item) => item['name'] == restaurant['name'],
+              );
+              final color = restaurant['color'] as Color;
+
+              return Card(
+                color: Colors.white,
+                elevation: 2,
+                shadowColor: Colors.black12,
+                margin: const EdgeInsets.only(bottom: 14),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                clipBehavior: Clip.antiAlias,
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(12),
                   onTap: () => openRestaurant(restaurant),
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.all(12),
-                    leading: CircleAvatar(
-                      backgroundColor:
-                          (restaurant['color'] as Color).withValues(alpha: 0.12),
-                      child: Icon(
-                        Icons.restaurant,
-                        color: restaurant['color'] as Color,
-                      ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 66,
+                          height: 66,
+                          decoration: BoxDecoration(
+                            color: color.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(
+                            Icons.restaurant,
+                            size: 34,
+                            color: color,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                restaurant['name'] as String,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppTheme.darkText,
+                                ),
+                              ),
+                              const SizedBox(height: 5),
+                              Text(
+                                restaurant['food'] as String,
+                                style: const TextStyle(
+                                  fontSize: 12,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Row(
+                                children: [
+                                  const Icon(
+                                    Icons.star,
+                                    color: Colors.amber,
+                                    size: 17,
+                                  ),
+                                  const SizedBox(width: 3),
+                                  Text(
+                                    restaurant['rating'] as String,
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w600,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 10),
+                                  const Icon(
+                                    Icons.access_time,
+                                    size: 15,
+                                    color: Colors.grey,
+                                  ),
+                                  const SizedBox(width: 3),
+                                  Expanded(
+                                    child: Text(
+                                      restaurant['time'] as String,
+                                      style: const TextStyle(
+                                        fontSize: 11,
+                                        color: Colors.grey,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: isFavourite
+                              ? 'Remove from favourites'
+                              : 'Add to favourites',
+                          icon: Icon(
+                            isFavourite
+                                ? Icons.favorite
+                                : Icons.favorite_border,
+                            color: isFavourite ? Colors.red : Colors.grey,
+                          ),
+                          onPressed: () => toggleFavourite(restaurant),
+                        ),
+                      ],
                     ),
-                    title: Text(
-                      restaurant['name'] as String,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Text(
-                      '${restaurant['food']}\n★ ${restaurant['rating']}  •  ${restaurant['time']}',
-                    ),
-                    isThreeLine: true,
-                    trailing: const Icon(Icons.arrow_forward_ios, size: 16),
                   ),
                 ),
-              ),
-            ),
+              );
+            }),
         ],
       ),
     );
