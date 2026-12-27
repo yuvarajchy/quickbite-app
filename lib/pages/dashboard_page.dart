@@ -4,6 +4,7 @@ import 'address_page.dart';
 import 'restaurant_detail_page.dart';
 import 'orders_page.dart';
 import 'favourites_page.dart';
+import 'profile_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -59,8 +60,9 @@ class _DashboardPageState extends State<DashboardPage> {
         MaterialPageRoute(builder: (context) => const FavouritesPage()),
       );
     } else if (index == 3) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Profile coming soon!')),
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (context) => const ProfilePage()),
       );
     }
   }
@@ -100,20 +102,14 @@ class _DashboardPageState extends State<DashboardPage> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
-          const Text(
-            'Deliver to',
-            style: TextStyle(color: Colors.grey),
-          ),
+          const Text('Deliver to', style: TextStyle(color: Colors.grey)),
           InkWell(
             onTap: changeAddress,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(
                 children: [
-                  const Icon(
-                    Icons.location_on,
-                    color: AppTheme.primaryOrange,
-                  ),
+                  const Icon(Icons.location_on, color: AppTheme.primaryOrange),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
