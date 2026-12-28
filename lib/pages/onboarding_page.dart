@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 import 'login_page.dart';
 
@@ -18,29 +18,24 @@ class _OnboardingPageState extends State<OnboardingPage> {
     {
       'image': 'assets/images/onboarding_food.png',
       'title': 'Discover Delicious Food',
-      'description':
-          'Explore your favourite restaurants and discover delicious meals near you.',
+      'description': 'Explore your favourite restaurants and discover delicious meals near you.',
     },
     {
       'image': 'assets/images/onboarding_order.png',
       'title': 'Order Food Easily',
-      'description':
-          'Choose your favourite meals, add them to your cart, and order in a few taps.',
+      'description': 'Choose your favourite meals, add them to your cart, and order in a few taps.',
     },
     {
       'image': 'assets/images/onboarding_delivery.png',
       'title': 'Fast Doorstep Delivery',
-      'description':
-          'Track your order and enjoy your favourite food at home.',
+      'description': 'Track your order and enjoy your favourite food at home.',
     },
   ];
 
   void goToLogin() {
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(
-        builder: (context) => const LoginPage(),
-      ),
+      MaterialPageRoute(builder: (context) => const LoginPage()),
     );
   }
 
@@ -58,10 +53,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20,
-                vertical: 8,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
               child: Row(
                 children: [
                   const Icon(
@@ -93,82 +85,84 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 ],
               ),
             ),
-
             Expanded(
               child: PageView.builder(
                 controller: _controller,
                 itemCount: onboardingData.length,
                 onPageChanged: (index) {
-                  setState(() {
-                    currentPage = index;
-                  });
+                  setState(() => currentPage = index);
                 },
                 itemBuilder: (context, index) {
                   final page = onboardingData[index];
 
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 24,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          width: double.infinity,
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFFFF0E5),
-                            borderRadius: BorderRadius.circular(28),
+                  return LayoutBuilder(
+                    builder: (context, constraints) {
+                      return SingleChildScrollView(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                          vertical: 12,
+                        ),
+                        child: ConstrainedBox(
+                          constraints: BoxConstraints(
+                            minHeight: constraints.maxHeight - 24,
                           ),
-                          child: Image.asset(
-                            page['image']!,
-                            height: 290,
-                            fit: BoxFit.contain,
-                            errorBuilder: (context, error, stackTrace) {
-                              return const SizedBox(
-                                height: 290,
-                                child: Center(
-                                  child: Icon(
-                                    Icons.image_not_supported_outlined,
-                                    size: 70,
-                                    color: AppTheme.primaryOrange,
-                                  ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.all(12),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFFFF0E5),
+                                  borderRadius: BorderRadius.circular(28),
                                 ),
-                              );
-                            },
+                                child: Image.asset(
+                                  page['image']!,
+                                  height: constraints.maxHeight < 500
+                                      ? 200
+                                      : 290,
+                                  fit: BoxFit.contain,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return const SizedBox(
+                                      height: 200,
+                                      child: Icon(
+                                        Icons.image_not_supported_outlined,
+                                        size: 70,
+                                        color: AppTheme.primaryOrange,
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                              const SizedBox(height: 28),
+                              Text(
+                                page['title']!,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 25,
+                                  fontWeight: FontWeight.bold,
+                                  color: AppTheme.darkText,
+                                ),
+                              ),
+                              const SizedBox(height: 14),
+                              Text(
+                                page['description']!,
+                                textAlign: TextAlign.center,
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  height: 1.7,
+                                  color: Color(0xFF777777),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-
-                        const SizedBox(height: 32),
-
-                        Text(
-                          page['title']!,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 25,
-                            fontWeight: FontWeight.bold,
-                            color: AppTheme.darkText,
-                          ),
-                        ),
-
-                        const SizedBox(height: 14),
-
-                        Text(
-                          page['description']!,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 14,
-                            height: 1.7,
-                            color: Color(0xFF777777),
-                          ),
-                        ),
-                      ],
-                    ),
+                      );
+                    },
                   );
                 },
               ),
             ),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(
@@ -187,7 +181,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 ),
               ),
             ),
-
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 25, 24, 20),
               child: SizedBox(
