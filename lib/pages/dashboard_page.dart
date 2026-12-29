@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../theme/app_theme.dart';
+import '../view_model/order_viewmodel.dart';
 import 'address_page.dart';
 import 'favourites_page.dart';
 import 'order_history_page.dart';
@@ -15,12 +17,12 @@ class DashboardPage extends StatefulWidget {
 }
 
 class _DashboardPageState extends State<DashboardPage> {
-  int selectedIndex = 0;
+  int _currentIndex = 0;
   String deliveryAddress = 'Koteshwor, Narephat';
   String selectedCategory = 'All';
   String searchText = '';
 
-  final TextEditingController searchController = TextEditingController();
+  final searchController = TextEditingController();
   final List<Map<String, dynamic>> favouriteRestaurants = [];
 
   final categories = [
@@ -95,7 +97,7 @@ class _DashboardPageState extends State<DashboardPage> {
   Future<void> changeAddress() async {
     final address = await Navigator.push<String>(
       context,
-      MaterialPageRoute(builder: (context) => const AddressPage()),
+      MaterialPageRoute(builder: (_) => const AddressPage()),
     );
 
     if (address != null) {
@@ -107,7 +109,7 @@ class _DashboardPageState extends State<DashboardPage> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => RestaurantDetailPage(
+        builder: (_) => RestaurantDetailPage(
           name: restaurant['name'] as String,
           food: restaurant['food'] as String,
           rating: restaurant['rating'] as String,
@@ -120,9 +122,12 @@ class _DashboardPageState extends State<DashboardPage> {
 
   @override
   Widget build(BuildContext context) {
-    final pages = [
+    final pages = <Widget>[
       buildHome(),
-      const OrderHistoryPage(),
+      BlocProvider.value(
+        value: context.read<OrderViewmodel>(),
+        child: const OrderHistoryPage(),
+      ),
       FavouritesPage(
         favourites: favouriteRestaurants,
         onRemove: toggleFavourite,
@@ -131,32 +136,33 @@ class _DashboardPageState extends State<DashboardPage> {
     ];
 
     return Scaffold(
-      body: SafeArea(child: pages[selectedIndex]),
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: selectedIndex,
-        selectedItemColor: AppTheme.primaryOrange,
-        unselectedItemColor: Colors.grey,
-        type: BottomNavigationBarType.fixed,
-        onTap: (index) => setState(() => selectedIndex = index),
-        items: const [
-          BottomNavigationBarItem(
+      body: SafeArea(
+        child: IndexedStack(index: _currentIndex, children: pages),
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _currentIndex,
+        onDestinationSelected: (index) {
+          setState(() => _currentIndex = index);
+        },
+        destinations: const [
+          NavigationDestination(
             icon: Icon(Icons.home_outlined),
-            activeIcon: Icon(Icons.home),
+            selectedIcon: Icon(Icons.home),
             label: 'Home',
           ),
-          BottomNavigationBarItem(
+          NavigationDestination(
             icon: Icon(Icons.shopping_bag_outlined),
-            activeIcon: Icon(Icons.shopping_bag),
+            selectedIcon: Icon(Icons.shopping_bag),
             label: 'Orders',
           ),
-          BottomNavigationBarItem(
+          NavigationDestination(
             icon: Icon(Icons.favorite_border),
-            activeIcon: Icon(Icons.favorite),
+            selectedIcon: Icon(Icons.favorite),
             label: 'Favourites',
           ),
-          BottomNavigationBarItem(
+          NavigationDestination(
             icon: Icon(Icons.person_outline),
-            activeIcon: Icon(Icons.person),
+            selectedIcon: Icon(Icons.person),
             label: 'Profile',
           ),
         ],
