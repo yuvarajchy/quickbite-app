@@ -1,11 +1,11 @@
-
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 import 'address_page.dart';
-import 'restaurant_detail_page.dart';
-import 'orders_page.dart';
 import 'favourites_page.dart';
+import 'order_history_page.dart';
 import 'profile_page.dart';
+import 'restaurant_detail_page.dart';
 
 class DashboardPage extends StatefulWidget {
   const DashboardPage({super.key});
@@ -122,7 +122,7 @@ class _DashboardPageState extends State<DashboardPage> {
   Widget build(BuildContext context) {
     final pages = [
       buildHome(),
-      const OrdersPage(),
+      const OrderHistoryPage(),
       FavouritesPage(
         favourites: favouriteRestaurants,
         onRemove: toggleFavourite,
@@ -146,6 +146,7 @@ class _DashboardPageState extends State<DashboardPage> {
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.shopping_bag_outlined),
+            activeIcon: Icon(Icons.shopping_bag),
             label: 'Orders',
           ),
           BottomNavigationBarItem(
@@ -201,10 +202,7 @@ class _DashboardPageState extends State<DashboardPage> {
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(
                 children: [
-                  const Icon(
-                    Icons.location_on,
-                    color: AppTheme.primaryOrange,
-                  ),
+                  const Icon(Icons.location_on, color: AppTheme.primaryOrange),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -249,9 +247,7 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14),
-                borderSide: const BorderSide(
-                  color: AppTheme.primaryOrange,
-                ),
+                borderSide: const BorderSide(color: AppTheme.primaryOrange),
               ),
             ),
           ),
@@ -336,17 +332,10 @@ class _DashboardPageState extends State<DashboardPage> {
           const SizedBox(height: 12),
           if (filteredRestaurants.isEmpty)
             Padding(
-              padding: const EdgeInsets.symmetric(
-                vertical: 32,
-                horizontal: 16,
-              ),
+              padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
               child: Column(
                 children: [
-                  Icon(
-                    Icons.search_off,
-                    size: 60,
-                    color: Colors.grey.shade400,
-                  ),
+                  Icon(Icons.search_off, size: 60, color: Colors.grey.shade400),
                   const SizedBox(height: 12),
                   const Text(
                     'No restaurants found',
@@ -405,11 +394,7 @@ class _DashboardPageState extends State<DashboardPage> {
                             color: color.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: Icon(
-                            Icons.restaurant,
-                            size: 34,
-                            color: color,
-                          ),
+                          child: Icon(Icons.restaurant, size: 34, color: color),
                         ),
                         const SizedBox(width: 12),
                         Expanded(
