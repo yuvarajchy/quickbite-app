@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'checkout_page.dart';
 
 class CartPage extends StatefulWidget {
   final List<Map<String, dynamic>> items;
+  final String deliveryAddress;
 
-  const CartPage({super.key, required this.items});
+  const CartPage({
+    super.key,
+    required this.items,
+    this.deliveryAddress = 'Koteshwor, Narephat',
+  });
 
   @override
   State<CartPage> createState() => _CartPageState();
@@ -27,41 +33,73 @@ class _CartPageState extends State<CartPage> {
     (sum, item) => sum + (item['price'] as int) * (item['quantity'] as int),
   );
 
+  int get totalItems =>
+      items.fold<int>(0, (sum, item) => sum + (item['quantity'] as int));
+
   void changeQuantity(int index, int change) {
     setState(() {
-      items[index]['quantity'] += change;
+      items[index]['quantity'] = (items[index]['quantity'] as int) + change;
 
-      if (items[index]['quantity'] <= 0) {
+      if ((items[index]['quantity'] as int) <= 0) {
         items.removeAt(index);
       }
     });
   }
 
+  void openCheckout() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            CheckoutPage(items: items, deliveryAddress: widget.deliveryAddress),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFFF8F8F8),
       appBar: AppBar(
-        title: const Text('My Cart'),
+        title: const Text(
+          'My Cart',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         backgroundColor: AppTheme.primaryOrange,
         foregroundColor: Colors.white,
+        elevation: 0,
       ),
       body: items.isEmpty
-          ? const Center(
+          ? Center(
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    Icons.shopping_cart_outlined,
-                    size: 75,
-                    color: Colors.grey,
+                  Container(
+                    padding: const EdgeInsets.all(24),
+                    decoration: const BoxDecoration(
+                      color: Color(0xFFFFE8D5),
+                      shape: BoxShape.circle,
+                    ),
+                    child: const Icon(
+                      Icons.shopping_cart_outlined,
+                      size: 60,
+                      color: AppTheme.primaryOrange,
+                    ),
                   ),
-                  SizedBox(height: 16),
-                  Text(
+                  const SizedBox(height: 20),
+                  const Text(
                     'Your cart is empty',
-                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                      fontSize: 21,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.darkText,
+                    ),
                   ),
-                  SizedBox(height: 8),
-                  Text('Add some delicious food to get started!'),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Add some delicious food to get started!',
+                    style: TextStyle(color: Colors.grey.shade600),
+                  ),
                 ],
               ),
             )
@@ -70,25 +108,46 @@ class _CartPageState extends State<CartPage> {
               children: [
                 const Text(
                   'Your Items',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 21,
+                    fontWeight: FontWeight.bold,
+                    color: AppTheme.darkText,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                Text(
+                  '$totalItems item(s) in your cart',
+                  style: TextStyle(color: Colors.grey.shade600),
                 ),
                 const SizedBox(height: 16),
                 ...items.asMap().entries.map((entry) {
                   final index = entry.key;
                   final item = entry.value;
-                  final int price = item['price'];
-                  final int quantity = item['quantity'];
+                  final int price = item['price'] as int;
+                  final int quantity = item['quantity'] as int;
 
                   return Card(
+                    color: Colors.white,
+                    elevation: 0,
                     margin: const EdgeInsets.only(bottom: 12),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      side: BorderSide(color: Colors.grey.shade200),
+                    ),
                     child: Padding(
-                      padding: const EdgeInsets.all(12),
+                      padding: const EdgeInsets.all(14),
                       child: Row(
                         children: [
-                          const CircleAvatar(
-                            backgroundColor: Color(0xFFFFE5D0),
-                            child: Icon(
-                              Icons.fastfood,
+                          Container(
+                            width: 58,
+                            height: 58,
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFFE8D5),
+                              borderRadius: BorderRadius.circular(14),
+                            ),
+                            child: const Icon(
+                              Icons.fastfood_rounded,
+                              size: 30,
                               color: AppTheme.primaryOrange,
                             ),
                           ),
@@ -98,47 +157,55 @@ class _CartPageState extends State<CartPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  item['name'],
+                                  item['name'] as String,
                                   style: const TextStyle(
                                     fontWeight: FontWeight.bold,
+                                    fontSize: 15,
                                   ),
                                 ),
                                 const SizedBox(height: 5),
-                                Text('Rs. $price each'),
+                                Text(
+                                  'Rs. $price each',
+                                  style: TextStyle(
+                                    color: Colors.grey.shade600,
+                                    fontSize: 13,
+                                  ),
+                                ),
                                 const SizedBox(height: 8),
                                 Row(
                                   children: [
-                                    IconButton(
-                                      onPressed: () =>
-                                          changeQuantity(index, -1),
-                                      icon: const Icon(
-                                        Icons.remove_circle_outline,
-                                      ),
-                                      color: AppTheme.primaryOrange,
+                                    _quantityButton(
+                                      Icons.remove,
+                                      () => changeQuantity(index, -1),
                                     ),
-                                    Text(
-                                      '$quantity',
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 14,
+                                      ),
+                                      child: Text(
+                                        '$quantity',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 15,
+                                        ),
                                       ),
                                     ),
-                                    IconButton(
-                                      onPressed: () => changeQuantity(index, 1),
-                                      icon: const Icon(
-                                        Icons.add_circle_outline,
-                                      ),
-                                      color: AppTheme.primaryOrange,
+                                    _quantityButton(
+                                      Icons.add,
+                                      () => changeQuantity(index, 1),
                                     ),
                                   ],
                                 ),
                               ],
                             ),
                           ),
+                          const SizedBox(width: 6),
                           Text(
                             'Rs. ${price * quantity}',
                             style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               color: AppTheme.primaryOrange,
+                              fontSize: 14,
                             ),
                           ),
                         ],
@@ -146,54 +213,109 @@ class _CartPageState extends State<CartPage> {
                     ),
                   );
                 }),
-                const SizedBox(height: 12),
-                Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        const Text(
-                          'Total Amount',
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
+                const SizedBox(height: 8),
+                Container(
+                  padding: const EdgeInsets.all(18),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.grey.shade200),
+                  ),
+                  child: Column(
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Items ($totalItems)',
+                            style: TextStyle(color: Colors.grey.shade600),
                           ),
-                        ),
-                        Text(
-                          'Rs. $total',
-                          style: const TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: AppTheme.primaryOrange,
+                          Text('Rs. $total'),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'Delivery Fee',
+                            style: TextStyle(color: Colors.grey.shade600),
                           ),
-                        ),
-                      ],
-                    ),
+                          const Text(
+                            'Free',
+                            style: TextStyle(
+                              color: Colors.green,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const Divider(height: 26),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            'Total Amount',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            'Rs. $total',
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.primaryOrange,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ),
                 const SizedBox(height: 20),
                 SizedBox(
-                  height: 50,
-                  child: ElevatedButton(
-                    onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text(
-                            'Checkout will be added in a later step.',
-                          ),
-                        ),
-                      );
-                    },
+                  height: 54,
+                  child: ElevatedButton.icon(
+                    onPressed: openCheckout,
+                    icon: const Icon(Icons.shopping_bag_outlined),
+                    label: const Text(
+                      'Proceed to Checkout',
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primaryOrange,
                       foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
                     ),
-                    child: const Text('Proceed to Checkout'),
                   ),
                 ),
+                const SizedBox(height: 12),
               ],
             ),
+    );
+  }
+
+  Widget _quantityButton(IconData icon, VoidCallback onPressed) {
+    return InkWell(
+      onTap: onPressed,
+      borderRadius: BorderRadius.circular(8),
+      child: Container(
+        width: 30,
+        height: 30,
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFE8D5),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Icon(icon, size: 18, color: AppTheme.primaryOrange),
+      ),
     );
   }
 }
