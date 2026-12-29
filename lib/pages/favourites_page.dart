@@ -1,5 +1,5 @@
-
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
 
 class FavouritesPage extends StatelessWidget {
@@ -27,37 +27,40 @@ class FavouritesPage extends StatelessWidget {
       ),
       body: favourites.isEmpty
           ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(24),
-                    decoration: const BoxDecoration(
-                      color: Color(0xFFFFE8D5),
-                      shape: BoxShape.circle,
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(24),
+                      decoration: const BoxDecoration(
+                        color: Color(0xFFFFE8D5),
+                        shape: BoxShape.circle,
+                      ),
+                      child: const Icon(
+                        Icons.favorite_border_rounded,
+                        size: 55,
+                        color: AppTheme.primaryOrange,
+                      ),
                     ),
-                    child: const Icon(
-                      Icons.favorite_border,
-                      size: 55,
-                      color: AppTheme.primaryOrange,
+                    const SizedBox(height: 18),
+                    const Text(
+                      'No favourites yet!',
+                      style: TextStyle(
+                        fontSize: 21,
+                        fontWeight: FontWeight.bold,
+                        color: AppTheme.darkText,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 18),
-                  const Text(
-                    'No favourites yet!',
-                    style: TextStyle(
-                      fontSize: 21,
-                      fontWeight: FontWeight.bold,
-                      color: AppTheme.darkText,
+                    const SizedBox(height: 8),
+                    const Text(
+                      'Tap the heart on a restaurant to save it.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 14, color: Color(0xFF777777)),
                     ),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text(
-                    'Tap the heart on a restaurant to save it.',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(color: Colors.grey),
-                  ),
-                ],
+                  ],
+                ),
               ),
             )
           : ListView.builder(
@@ -68,7 +71,7 @@ class FavouritesPage extends StatelessWidget {
 
                 return Card(
                   color: Colors.white,
-                  elevation: 2,
+                  elevation: 1,
                   shadowColor: Colors.black12,
                   margin: const EdgeInsets.only(bottom: 14),
                   shape: RoundedRectangleBorder(
@@ -80,14 +83,15 @@ class FavouritesPage extends StatelessWidget {
                       vertical: 10,
                     ),
                     leading: Container(
-                      width: 55,
-                      height: 55,
+                      width: 58,
+                      height: 58,
                       decoration: BoxDecoration(
                         color: const Color(0xFFFFE8D5),
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Icon(
-                        Icons.restaurant,
+                      child: Icon(
+                        restaurant['icon'] as IconData? ??
+                            Icons.restaurant_rounded,
                         size: 30,
                         color: AppTheme.primaryOrange,
                       ),
@@ -95,26 +99,30 @@ class FavouritesPage extends StatelessWidget {
                     title: Text(
                       restaurant['name'] as String,
                       style: const TextStyle(
-                        fontWeight: FontWeight.bold,
                         fontSize: 16,
+                        fontWeight: FontWeight.bold,
                         color: AppTheme.darkText,
                       ),
                     ),
                     subtitle: Padding(
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(
-                        '${restaurant['food']}\n★ ${restaurant['rating']}',
-                        style: const TextStyle(height: 1.5),
+                        '${restaurant['food']}\n★ ${restaurant['rating']}  •  ${restaurant['time']}',
+                        style: const TextStyle(
+                          height: 1.5,
+                          fontSize: 13,
+                          color: Color(0xFF777777),
+                        ),
                       ),
                     ),
                     isThreeLine: true,
                     trailing: IconButton(
                       tooltip: 'Remove from favourites',
+                      onPressed: () => onRemove(restaurant),
                       icon: const Icon(
-                        Icons.favorite,
+                        Icons.favorite_rounded,
                         color: Colors.red,
                       ),
-                      onPressed: () => onRemove(restaurant),
                     ),
                   ),
                 );
