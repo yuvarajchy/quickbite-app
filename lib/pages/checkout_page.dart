@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../theme/app_theme.dart';
+import '../view_model/order_event.dart';
+import '../view_model/order_viewmodel.dart';
 import 'order_confirmation_page.dart';
-import 'order_history_data.dart';
 
 class CheckoutPage extends StatefulWidget {
   final List<Map<String, dynamic>> items;
@@ -27,17 +29,19 @@ class _CheckoutPageState extends State<CheckoutPage> {
   );
 
   void placeOrder() {
-    OrderHistoryData.addOrder(
-      items: widget.items,
-      deliveryAddress: widget.deliveryAddress,
-      paymentMethod: paymentMethod,
-      total: total,
+    context.read<OrderViewmodel>().add(
+      AddOrderEvent(
+        items: widget.items,
+        deliveryAddress: widget.deliveryAddress,
+        paymentMethod: paymentMethod,
+        total: total,
+      ),
     );
 
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(
-        builder: (context) => OrderConfirmationPage(
+        builder: (_) => OrderConfirmationPage(
           items: widget.items,
           deliveryAddress: widget.deliveryAddress,
           paymentMethod: paymentMethod,
@@ -109,7 +113,6 @@ class _CheckoutPageState extends State<CheckoutPage> {
             ),
           ),
           const SizedBox(height: 24),
-
           _sectionTitle('Order Summary', Icons.receipt_long_outlined),
           const SizedBox(height: 12),
           _sectionCard(
@@ -215,7 +218,6 @@ class _CheckoutPageState extends State<CheckoutPage> {
             ),
           ),
           const SizedBox(height: 24),
-
           _sectionTitle('Payment Method', Icons.payment_rounded),
           const SizedBox(height: 12),
           _sectionCard(
