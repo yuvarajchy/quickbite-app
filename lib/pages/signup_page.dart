@@ -1,8 +1,8 @@
-
 import 'package:flutter/material.dart';
+
 import '../theme/app_theme.dart';
-import 'login_page.dart';
 import 'local_accounts.dart';
+import 'login_page.dart';
 
 class SignUpPage extends StatefulWidget {
   const SignUpPage({super.key});
@@ -45,17 +45,15 @@ class _SignUpPageState extends State<SignUpPage> {
       return;
     }
 
-    String userEmail = email.text.trim().toLowerCase();
+    final userEmail = email.text.trim().toLowerCase();
 
-    bool exists = LocalAccounts.accounts.any(
+    final exists = LocalAccounts.accounts.any(
       (account) => account['email']?.toLowerCase() == userEmail,
     );
 
     if (exists) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('This email is already registered.'),
-        ),
+        const SnackBar(content: Text('This email is already registered.')),
       );
       return;
     }
@@ -68,51 +66,46 @@ class _SignUpPageState extends State<SignUpPage> {
     });
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Account created! Please log in.'),
-      ),
+      const SnackBar(content: Text('Account created! Please log in.')),
     );
 
     Navigator.pushReplacement(
       context,
-      MaterialPageRoute(builder: (_) => const LoginPage()),
+      MaterialPageRoute(builder: (context) => const LoginPage()),
     );
   }
 
-  InputDecoration decoration(
-    String hint,
-    IconData icon, {
-    Widget? suffix,
-  }) {
+  InputDecoration decoration(String hint, IconData icon, {Widget? suffix}) {
     return InputDecoration(
       hintText: hint,
-      prefixIcon: Icon(icon),
+      hintStyle: const TextStyle(color: Color(0xFF9CA3AF)),
+      prefixIcon: Icon(icon, color: const Color(0xFF777777)),
       suffixIcon: suffix,
       filled: true,
       fillColor: const Color(0xFFF8F8F8),
+      contentPadding: const EdgeInsets.symmetric(vertical: 17, horizontal: 16),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: AppTheme.inputGrey),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(color: Color(0xFFD9DDE3)),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: AppTheme.inputGrey),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(12),
-        borderSide: const BorderSide(
-          color: AppTheme.primaryOrange,
-          width: 1.5,
-        ),
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: AppTheme.primaryOrange, width: 1.5),
       ),
     );
   }
 
   Widget label(String text) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 9),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Text(
         text,
         style: const TextStyle(
+          fontSize: 14,
           fontWeight: FontWeight.w600,
           color: AppTheme.darkText,
         ),
@@ -168,12 +161,12 @@ class _SignUpPageState extends State<SignUpPage> {
                 Center(
                   child: Image.asset(
                     'assets/images/quickbite_logo.png',
-                    height: 90,
-                    width: 90,
+                    height: 100,
+                    width: 100,
                     fit: BoxFit.contain,
                   ),
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 16),
                 const Center(
                   child: Text(
                     'Create Account',
@@ -188,21 +181,19 @@ class _SignUpPageState extends State<SignUpPage> {
                 const Center(
                   child: Text(
                     'Sign up to get started with QuickBite.',
-                    style: TextStyle(fontSize: 14, color: Colors.grey),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 14, color: Color(0xFF777777)),
                   ),
                 ),
-                const SizedBox(height: 30),
-
+                const SizedBox(height: 28),
                 textField(
                   title: 'Full Name',
                   hint: 'Enter your full name',
                   icon: Icons.person_outline,
                   controller: name,
                   capitalization: TextCapitalization.words,
-                  validator: (v) =>
-                      requiredText(v, 'Please enter your name'),
+                  validator: (v) => requiredText(v, 'Please enter your name'),
                 ),
-
                 textField(
                   title: 'Email Address',
                   hint: 'Enter your email',
@@ -219,7 +210,6 @@ class _SignUpPageState extends State<SignUpPage> {
                         : 'Enter a valid email address';
                   },
                 ),
-
                 textField(
                   title: 'Phone Number',
                   hint: 'Enter your phone number',
@@ -227,10 +217,7 @@ class _SignUpPageState extends State<SignUpPage> {
                   controller: phone,
                   keyboard: TextInputType.phone,
                   validator: (v) {
-                    if (requiredText(
-                          v,
-                          'Please enter your phone number',
-                        ) !=
+                    if (requiredText(v, 'Please enter your phone number') !=
                         null) {
                       return 'Please enter your phone number';
                     }
@@ -239,7 +226,6 @@ class _SignUpPageState extends State<SignUpPage> {
                         : 'Enter a valid 10-digit number';
                   },
                 ),
-
                 textField(
                   title: 'Password',
                   hint: 'Create a password',
@@ -252,8 +238,8 @@ class _SignUpPageState extends State<SignUpPage> {
                     },
                     icon: Icon(
                       hidePassword
-                          ? Icons.visibility_off
-                          : Icons.visibility,
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
                     ),
                   ),
                   validator: (v) {
@@ -266,7 +252,6 @@ class _SignUpPageState extends State<SignUpPage> {
                     return null;
                   },
                 ),
-
                 textField(
                   title: 'Confirm Password',
                   hint: 'Re-enter your password',
@@ -279,8 +264,8 @@ class _SignUpPageState extends State<SignUpPage> {
                     },
                     icon: Icon(
                       hideConfirm
-                          ? Icons.visibility_off
-                          : Icons.visibility,
+                          ? Icons.visibility_off_outlined
+                          : Icons.visibility_outlined,
                     ),
                   ),
                   validator: (v) {
@@ -293,7 +278,6 @@ class _SignUpPageState extends State<SignUpPage> {
                     return null;
                   },
                 ),
-
                 Row(
                   children: [
                     Checkbox(
@@ -312,17 +296,17 @@ class _SignUpPageState extends State<SignUpPage> {
                   ],
                 ),
                 const SizedBox(height: 15),
-
                 SizedBox(
                   width: double.infinity,
-                  height: 52,
+                  height: 54,
                   child: ElevatedButton(
                     onPressed: createAccount,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppTheme.primaryOrange,
                       foregroundColor: Colors.white,
+                      elevation: 0,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(12),
+                        borderRadius: BorderRadius.circular(14),
                       ),
                     ),
                     child: const Text(
@@ -335,7 +319,6 @@ class _SignUpPageState extends State<SignUpPage> {
                   ),
                 ),
                 const SizedBox(height: 15),
-
                 Center(
                   child: TextButton(
                     onPressed: () => Navigator.pop(context),
@@ -343,6 +326,7 @@ class _SignUpPageState extends State<SignUpPage> {
                       'Already have an account? Login',
                       style: TextStyle(
                         color: AppTheme.primaryOrange,
+                        fontWeight: FontWeight.w500,
                       ),
                     ),
                   ),
